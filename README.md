@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# دی مد — Day Mode
 
-## Getting Started
+فروشگاه آنلاین مد و پوشاک بانوان (نسخه‌ی Mock و کاملاً استاتیک از نظر داده، بدون دیتابیس).
 
-First, run the development server:
+**Stack:** Next.js 16.5 (App Router، Turbopack، Cache Components) · React 19.3 · Tailwind CSS 4 · shadcn/ui (Base UI) · GSAP + ScrollTrigger · Motion · React Bits · Lenis
+
+## اجرا
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # توسعه — http://localhost:3000
+npm run build        # بیلد production
+npm run start        # اجرای سرور production (Node.js)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> پروژه به‌صورت **سرویس Node.js** (`next start`) اجرا می‌شود و از `output: "export"` استفاده **نمی‌کند**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### اجرای دائمی به‌صورت سرویس
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**PM2**
+```bash
+npm run build
+npx pm2 start ecosystem.config.cjs
+npx pm2 save && npx pm2 startup
+```
 
-## Learn More
+**systemd (لینوکس)** — فایل `deploy/daymode.service` را در `/etc/systemd/system/` کپی کنید:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now daymode
+```
+سپس با Nginx روی پورت 3000 reverse-proxy کنید.
 
-To learn more about Next.js, take a look at the following resources:
+## صفحات
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| مسیر | توضیح |
+| --- | --- |
+| `/` | صفحه اصلی: هیرو، دسته‌بندی‌ها، تازه‌ها (اسکرول افقی پین‌شده)، پرفروش‌ها، تخفیف ویژه با شمارش معکوس، نقاط قوت، نظرات مشتریان، CTA |
+| `/shop` | فروشگاه با فیلتر (دسته، رنگ، جنس، سایز، قیمت، تخفیف‌دار)، مرتب‌سازی و صفحه‌بندی — پارامترهای `?cat=` `?sort=` `?deal=1` |
+| `/product/[slug]` | جزئیات محصول: گالری با زوم، رنگ/سایز، راهنمای سایز، نظرات، محصولات مشابه |
+| `/cart` | سبد خرید + کد تخفیف (کد آزمایشی: `DAYMODE10`) |
+| `/checkout` | سه مرحله: اطلاعات خریدار ← شیوه ارسال ← فاکتور و پرداخت (Mock) |
+| `/contact` `/about` `/terms` | تماس با ما، درباره ما (تاریخچه و مجوزها)، قوانین و مقررات |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+سبد خرید کشویی از همه صفحات در دسترس است و سبد/علاقه‌مندی‌ها در `localStorage` ذخیره می‌شوند.
 
-## Deploy on Vercel
+## ویرایش محتوا
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+تمام داده‌ها (محصولات، دسته‌بندی‌ها، نظرات، اطلاعات تماس و شبکه‌های اجتماعی) در `src/lib/data.ts` است. تصاویر در `public/img` (WebP، به‌صورت محلی میزبانی می‌شوند).

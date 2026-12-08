@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/home/rail-hero.css"
+        ],
+        "createdAt": "2026-12-08T17:22:05.867Z",
+        "reason": "Spec'd by the user's supplied hero prompt (last headline word uses a faded text gradient)"
+      }
+    ]
+  }
+}
